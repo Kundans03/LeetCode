@@ -13,14 +13,19 @@ class Solution {
 
         int diff = (bobCandies - aliceCandies) / 2;
 
+        Set<Integer> bobSet = new HashSet<>();
+
+        for (int bobCandie : bobSizes) {
+            bobSet.add(bobCandie);
+        }
+
         for (int aliceCandie : aliceSizes) {
-            int a = aliceCandie + diff;
-            for (int bobCandie : bobSizes) {
-                if (bobCandie == a) {
-                    return new int[] { aliceCandie, a };
-                }
+            int targetBobCandie = aliceCandie + diff;
+            if (bobSet.contains(targetBobCandie)) {
+                return new int[] { aliceCandie, targetBobCandie };
             }
         }
+        
         return new int[] { -1, -1 };
     }
 }
