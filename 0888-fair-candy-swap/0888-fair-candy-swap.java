@@ -1,34 +1,26 @@
 class Solution {
+    public int candieSum(int[] arr) {
+        int totalCandies = 0;
+        for (int candie : arr) {
+            totalCandies += candie;
+        }
+        return totalCandies;
+    }
+
     public int[] fairCandySwap(int[] aliceSizes, int[] bobSizes) {
-        int candiesAliceHas = 0;
-        int candiesBobHas = 0;
+        int aliceCandies = candieSum(aliceSizes);
+        int bobCandies = candieSum(bobSizes);
 
-        for (int candies : aliceSizes) {
-            candiesAliceHas += candies;
-        }
+        int diff = (bobCandies - aliceCandies) / 2;
 
-        for (int candies : bobSizes) {
-            candiesBobHas += candies;
-        }
-
-        int diff = (candiesBobHas - candiesAliceHas) / 2;
-
-        Set<Integer> bobSet = new HashSet<>();
-
-        for (int candies : bobSizes) {
-            bobSet.add(candies);
-        }
-
-        for (int candies : aliceSizes) {
-            if (bobSet.contains(candies + diff)) {
-                // System.out.print(Arrays.toString(new int[]{candies,candies+diff}));
-                // return;
-                return new int[] { candies, candies + diff };
+        for (int aliceCandie : aliceSizes) {
+            int a = aliceCandie + diff;
+            for (int bobCandie : bobSizes) {
+                if (bobCandie == a) {
+                    return new int[] { aliceCandie, a };
+                }
             }
         }
-
-        // System.out.print(Arrays.toString(new int[]{}));
-        // return;
-        return new int[] {};
+        return new int[] { -1, -1 };
     }
 }
