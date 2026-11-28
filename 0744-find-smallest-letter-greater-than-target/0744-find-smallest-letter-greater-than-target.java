@@ -1,23 +1,17 @@
 class Solution {
     public char nextGreatestLetter(char[] letters, char target) {
+        int targetAscii = (int) target;
 
-        int start = 0;
-        int end = letters.length - 1;
+        for (char c : letters) {
+            int cAscii = (int) c;
 
-        if (target > letters[end]) {
-            return letters[start];
-        }
-
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
-
-            if (letters[mid] > target) {
-                end = mid - 1;
-            } else {
-                start = mid + 1;
+            if (cAscii - targetAscii > 0) {
+                // System.out.println(c);
+                return c;
             }
         }
 
-        return letters[start % letters.length];
+        // System.out.println(letters[0]);
+        return letters[0];
     }
 }
