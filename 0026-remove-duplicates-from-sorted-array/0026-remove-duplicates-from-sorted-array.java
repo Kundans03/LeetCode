@@ -1,12 +1,11 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        int left=1;
-        for(int right=1; right<nums.length; right++){
-            if(nums[left-1] != nums[right]){
-                nums[left]=nums[right];
-                left++;
+        int i = 1;
+        for (int j = 1; j < nums.length; j++) {
+            if (nums[i - 1] != nums[j]) {
+                nums[i++] = nums[j];
             }
         }
-        return left;
+        return i;
     }
 }
