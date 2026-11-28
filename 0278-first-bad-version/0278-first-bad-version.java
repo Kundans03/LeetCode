@@ -3,22 +3,19 @@
 
 public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
-        int left = 1;
-        int right = n;
+        int low = 0;
+        int high = n;
 
-        int badVersion = -1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            boolean isBadVersion = isBadVersion(mid);
 
-        while (left <= right) {
-            int currentVersion = left + (right - left) / 2;
-            boolean responce = isBadVersion(currentVersion);
-
-            if (responce) {
-                badVersion = currentVersion;
-                right = currentVersion - 1;
+            if (isBadVersion == true) {
+                high = mid - 1;
             } else {
-                left = currentVersion + 1;
+                low = mid + 1;
             }
         }
-        return badVersion;
+        return low;
     }
 }
