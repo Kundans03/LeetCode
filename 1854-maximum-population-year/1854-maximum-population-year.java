@@ -1,27 +1,25 @@
 class Solution {
     public int maximumPopulation(int[][] logs) {
-        int[] years = new int[101];
+        int[] popYear = new int[101];
 
-        for (int[] log : logs) {
-            years[log[0] - 1950]++;
-            years[log[1] - 1950]--;
-        }
-
-        for (int i = 1; i < years.length; i++) {
-            years[i] += years[i - 1];
-        }
-
-        // System.out.print(Arrays.toString(years));
-
-        int maxPopYear = -1;
-        int maxPop = -1;
-        for (int i = 0; i < years.length; i++) {
-            if (years[i] > maxPop) {
-                maxPopYear = 1950 + i;
-                maxPop = years[i];
+        for (int i = 0; i < logs.length; i++) {
+            for (int j = logs[i][0] - 2050 + 100; j < logs[i][1] - 2050 + 100; j++) {
+                popYear[j]++;
             }
         }
-        // System.out.print(maxPopYear);
-        return maxPopYear;
+
+        int maxPopulation = -1;
+        int maxPopYear = -1;
+
+        for (int k = 0; k < popYear.length; k++) {
+            if (popYear[k] > maxPopulation) {
+                maxPopYear = k;
+                maxPopulation = popYear[k];
+            }
+        }
+
+        return maxPopYear + 1950;
+
+        // System.out.println(maxPopYear+1950);
     }
 }
