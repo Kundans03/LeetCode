@@ -1,14 +1,27 @@
 class Solution {
     public int[] sumZero(int n) {
-        int[] arr = new int[n];
+        boolean isEven = false;
 
-        for (int i = 1, j = 0; i <= n / 2; i++) {
-            arr[j++] = i;
-            arr[j++] = i * -1;
+        if (n % 2 == 0) {
+            isEven = true;
         }
 
-        if (n % 2 != 0) {
-            arr[n - 1] = 0;
+        int[] arr = new int[n];
+
+        if (isEven) {
+            for (int i = 0, j = 1, k=n-1; i < k; i++, j++, k--) {
+                arr[i] = j;
+                arr[k] = j * -1;
+            }
+        } else {
+            for (int i = 0, j = 1, k = n - 1; i <= k; i++, j++, k--) {
+                if (i == k) {
+                    arr[i] = 0;
+                    break;
+                }
+                arr[i] = j;
+                arr[k] = j * -1;
+            }
         }
 
         return arr;
