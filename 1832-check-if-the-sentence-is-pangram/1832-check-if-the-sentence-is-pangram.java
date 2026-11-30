@@ -1,14 +1,16 @@
 class Solution {
     public boolean checkIfPangram(String sentence) {
-        boolean[] alphabet = new boolean[26];
+        int[] lettersArr = new int[26];
 
-        for(int idx=0; idx<sentence.length(); idx++){
-            int chCode = sentence.charAt(idx)-'a';
-            alphabet[chCode] = true;
+        for (int i = 0; i < sentence.length(); i++) {
+            int positionInArr = sentence.charAt(i) - 'a'; // a = 97
+            lettersArr[positionInArr] = 1;
         }
 
-        for(int idx=0; idx<alphabet.length; idx++){
-            if(!alphabet[idx]) return false;
+        for (int e : lettersArr) {
+            if (e == 0) {
+                return false;
+            }
         }
 
         return true;
