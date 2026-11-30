@@ -1,12 +1,13 @@
 class Solution {
     public int largestAltitude(int[] gain) {
         int highestAltitude = 0;
+        int currentAltitude = 0;
 
-        int currentPosition = 0;
-        for (int step : gain) {
-            currentPosition += step;
-            if (currentPosition > highestAltitude)
-                highestAltitude = currentPosition;
+        for (int alt : gain) {
+            currentAltitude += alt;
+            if (currentAltitude > highestAltitude) {
+                highestAltitude = currentAltitude;
+            }
         }
 
         return highestAltitude;
