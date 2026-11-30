@@ -1,12 +1,22 @@
 class Solution {
+    public boolean isEven(int num){
+        int digitCount = 0;
+
+        while(num > 0){
+            digitCount++;
+            num /= 10;
+        }
+        return digitCount % 2 == 0;
+    }
     public int findNumbers(int[] nums) {
-        int numWithEvenDigits = 0;
-        for (int idx = 0; idx < nums.length; idx++) {
-            String number = String.valueOf(nums[idx]);
-            if (number.length() % 2 == 0) {
-                numWithEvenDigits++;
+        int EvenCount = 0;
+
+        for(int num:nums){
+            if(isEven(num)){
+                EvenCount++;
             }
         }
-        return numWithEvenDigits;
+
+        return EvenCount;
     }
 }
