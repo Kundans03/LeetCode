@@ -1,19 +1,16 @@
 class Solution {
     public List<Boolean> kidsWithCandies(int[] candies, int extraCandies) {
-        int maxCandies = -1;
-        List<Boolean> result = new ArrayList<>();
+        int heighestCandies = -1;
+        ArrayList<Boolean> resultList = new ArrayList<Boolean>();
 
-        for (int i = 0; i < candies.length; i++) {
-            if (candies[i] > maxCandies)
-                maxCandies = candies[i];
+        for (int candie : candies) {
+            heighestCandies = Math.max(heighestCandies, candie);
         }
 
-        for (int kid = 0; kid < candies.length; kid++) {
-            int newCandiesCount = candies[kid] + extraCandies;
-            result.add(newCandiesCount >= maxCandies);
+        for (int candie : candies) {
+            resultList.add(candie + extraCandies >= heighestCandies);
         }
 
-        return result;
-
+        return resultList;
     }
 }
