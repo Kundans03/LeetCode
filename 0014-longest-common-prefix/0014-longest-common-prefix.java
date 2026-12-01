@@ -1,26 +1,26 @@
 class Solution {
     public String longestCommonPrefix(String[] strs) {
-        if (strs.length == 0) return "";
-
-        StringBuilder ans = new StringBuilder(strs[0]);
+        StringBuilder commonPrefix = new StringBuilder();
+        int commomPrefixLength = strs[0].length();
 
         for (int i = 1; i < strs.length; i++) {
-            if (strs[i].length() < ans.length()) {
-                ans.setLength(0);
-                ans.append(strs[i]);
-            }
-        }
+            int prefix = 0;
 
-        for (int i = 0; i < strs.length; i++) {
-            if (ans.length() == 0) return "";
-            if (strs[i].compareTo(ans.toString()) == 0) continue;
-            for (int n = 0; n < ans.length(); n++) {
-                if (strs[i].charAt(n) != ans.charAt(n)) {
-                    ans.delete(n, ans.length());
+            for (int l = 0; l < Math.min(strs[i - 1].length(), strs[i].length()); l++) {
+                if (strs[i - 1].charAt(l) != strs[i].charAt(l)) {
+                    break;
+                } else {
+                    prefix++;
                 }
             }
+
+            commomPrefixLength = Math.min(commomPrefixLength, prefix);
         }
 
-        return ans.toString();
+        for (int i = 0; i < commomPrefixLength; i++) {
+            commonPrefix.append(strs[0].charAt(i));
+        }
+
+        return commonPrefix.toString();
     }
 }
