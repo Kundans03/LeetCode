@@ -1,19 +1,15 @@
 class Solution {
     public int numIdenticalPairs(int[] nums) {
-        int[] freqArr = new int[101];
+        int goodPairCount = 0;
 
-        for (int i = 0; i < nums.length; i++) {
-            freqArr[nums[i]]++;
-        }
-
-        int count = 0;
-
-        for (int idx = 0; idx < freqArr.length; idx++) {
-            if (freqArr[idx] > 1) {
-                count += (freqArr[idx] * (freqArr[idx] - 1)) / 2;
+        for (int i = 0; i < nums.length - 1; i++) {
+            for (int j = i + 1; j < nums.length; j++) {
+                if (nums[i] == nums[j] && i < j) {
+                    goodPairCount++;
+                }
             }
         }
-        return count;
-    }
 
+        return goodPairCount;
+    }
 }
