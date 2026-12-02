@@ -5,8 +5,13 @@ class Solution {
         }
 
         String num = Integer.toString(x);
-        String reversed = new StringBuilder(num).reverse().toString();
 
-        return num.equals(reversed);
+        for (int l = 0, r = num.length() - 1; l <= r; l++, r--) {
+            if (num.charAt(l) != num.charAt(r)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
