@@ -1,44 +1,46 @@
 class Solution {
     public int shipWithinDays(int[] weights, int days) {
-        int low = 0;
-        int high = 0;
+        int minCap = 0;
+        int maxCap = 0;
 
-        for(int weight : weights){
-        low = Math.max(low, weight);
-        high += weight;
-
+        for (int weight : weights) {
+            maxCap += weight;
+            if (weight > minCap) {
+                minCap = weight;
+            }
         }
 
-        int minCapacity = high;
+        int result = maxCap;
 
-        while(low <= high){
+        while (minCap <= maxCap) {
+            int midCap = minCap + (maxCap - minCap) / 2;
 
-            int midCapacity = low + (high-low) / 2;
-            
-            int dayPassed = 1;
-            int cap = 0;
+            int day = 1;
+            int capicity = 0;
 
-                for(int weight : weights){
-                    if(dayPassed > days){
-                        break;
-                    }
-
-                    if(cap + weight > midCapacity){
-                        dayPassed++;
-                        cap = 0;
-                    }
-                    cap += weight;
+            for (int weight : weights) {
+                if (day > days) {
+                    break;
                 }
 
-            if(dayPassed <= days){
-                high = midCapacity - 1;
-                minCapacity = midCapacity;
-            }else{
-                low = midCapacity + 1;
+                if (capicity + weight > midCap) {
+                    day++;
+                    capicity = 0;
+                }
+
+                capicity += weight;
             }
-            
+
+            if (day <= days) {
+                maxCap = midCap - 1;
+                result = midCap;
+            } else {
+                minCap = midCap + 1;
+            }
+
         }
 
-        return minCapacity;
+        return result;
+
     }
 }
