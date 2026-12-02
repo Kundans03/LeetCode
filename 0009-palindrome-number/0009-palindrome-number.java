@@ -5,12 +5,8 @@ class Solution {
         }
 
         String num = Integer.toString(x);
-        StringBuilder Nnum = new StringBuilder();
+        String reversed = new StringBuilder(num).reverse().toString();
 
-        for (int r = num.length() - 1; r >= 0; r--) {
-            Nnum.append(num.charAt(r));
-        }
-
-        return Nnum.toString().equals(num);
+        return num.equals(reversed);
     }
 }
