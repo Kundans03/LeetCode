@@ -1,18 +1,15 @@
 class Solution {
     public int lengthOfLastWord(String s) {
-        int length = 0;
-        int i = s.length() - 1;
+        int wordLength = 0;
 
-        while (i >= 0 && s.charAt(i) == ' ') {
-            i--;
+        for (int i = s.length() - 1; i >= 0; i--) {
+            if (wordLength > 0 && s.charAt(i) == 32) {
+                return wordLength;
+            } else if (s.charAt(i) != 32) {
+                wordLength++;
+            }
         }
 
-        while (i >= 0 && s.charAt(i) != ' ') {
-            length++;
-            i--;
-        }
-
-        return length;
-
+        return wordLength;
     }
 }
