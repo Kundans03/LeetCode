@@ -1,34 +1,34 @@
 class Solution {
     public int minEatingSpeed(int[] piles, int h) {
-        int low = 1;
-        int high = piles[0];
+        int minSpeed = 1;
+        int maxSpeed = 0;
 
-        for (int idx = 1; idx < piles.length; idx++) {
-            if (piles[idx] > high) {
-                high = piles[idx];
-            }
+        for (int pile : piles) {
+            maxSpeed = Math.max(maxSpeed, pile);
         }
 
-        int speed = high;
+        while (minSpeed <= maxSpeed) {
+            int mid = minSpeed + (maxSpeed - minSpeed) / 2;
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
-            int total_hours = 0;
-            for (int banana : piles) {
-                total_hours += (banana + mid - 1) / mid;
-                if (total_hours > h) {
+            long usedHours = 0;
+
+            for (int pile : piles) {
+                if (usedHours > h) {
                     break;
                 }
+                int hNeeded = (int) Math.ceil((double) pile / mid);
+                usedHours += hNeeded;
             }
 
-            if (total_hours <= h) {
-                speed = mid;
-                high = mid - 1;
+            if (usedHours <= h) {
+                maxSpeed = mid - 1;
             } else {
-                low = mid + 1;
+                minSpeed = mid + 1;
             }
         }
-        return speed;
+
+        return minSpeed;
 
     }
+
 }
